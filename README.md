@@ -4,3 +4,5 @@
 
 - [Day 1: Dusty Shed](./solutions/01)
 - [Day 2: Fulminating Farmland](./solutions/02)
+- [Day 3: Foggy Forest](./solutions/03)
+- [Day 4: Perilous Pier](./solutions/04)
