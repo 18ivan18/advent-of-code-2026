@@ -12,15 +12,20 @@ def is_op(token, op):
     return len(token) == 2 and token[0] == op and token[1] >= '0' and token[1] <= '9'
 
 
-def append(num, token):
+def append(num, token, max_numbers=None):
     token = int(token)
     if num == 0:
         return token
+    if max_numbers is not None and len(str(num)+str(token)) > max_numbers:
+        return num
     return int(str(num)+str(token))
 
 
-def to_oct(num):
-    return int(oct(num)[2:])
+def to_oct(num, max_numbers=None):
+    o = oct(num)[2:]
+    if max_numbers is not None and len(o) > max_numbers:
+        return num
+    return int(o)
 
 
 def is_oct(token):
@@ -45,8 +50,7 @@ def backspace(num):
     return int(str(num)[:-1])
 
 
-def solve() -> None:
-    tokens = [x[1:-1] for x in stdin.read().split()]
+def part_1(tokens):
     nums = set({0})
     for number_of_tokens in range(1, 4):
         tokens_perms = itertools.product(tokens, repeat=number_of_tokens)
@@ -69,7 +73,42 @@ def solve() -> None:
             if not num in nums:
                 # print('adding', num, token_perm)
                 nums.add(num)
-    print(sum(list(nums)))
+    return sum(list(nums))
+
+
+def part_2(tokens):
+    nums = set({0})
+    prev_len = None
+    max_len = 4
+    while prev_len != len(nums) or prev_len == None:
+        prev_len = len(nums)
+        for token in tokens:
+            nnums = nums.copy()
+            for num in nums:
+                if is_digit(token):
+                    num = append(num, token, max_len)
+                if is_op(token, '*'):
+                    nnum = num*int(token[1])
+                    if len(str(nnum)) <= max_len:
+                        num = nnum
+                if is_op(token, '/'):
+                    num //= int(token[1])
+                if is_oct(token):
+                    num = to_oct(num, max_len)
+                if is_replace(token):
+                    num = repl(num, token[0], token[-1])
+                if is_backspace(token):
+                    num = backspace(num)
+                nnums.add(num)
+            nums = nnums
+
+    return sum(list(nums))
+
+
+def solve() -> None:
+    tokens = [x[1:-1] for x in stdin.read().split()]
+    print(part_1(tokens))
+    print(part_2(tokens))
 
 
 if __name__ == '__main__':
