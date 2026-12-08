@@ -8,3 +8,4 @@
 - [Day 4: Perilous Pier](./solutions/04)
 - [Day 5: Rhythmic Factory](./solutions/05)
 - [Day 6: Obscured Airfield](./solutions/06)
+- [Day 7: Lava Flows](./solutions/07)
