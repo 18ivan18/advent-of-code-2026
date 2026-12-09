@@ -9,3 +9,4 @@
 - [Day 5: Rhythmic Factory](./solutions/05)
 - [Day 6: Obscured Airfield](./solutions/06)
 - [Day 7: Lava Flows](./solutions/07)
+- [Day 8: Word Pass](./solutions/08)
