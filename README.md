@@ -10,3 +10,4 @@
 - [Day 6: Obscured Airfield](./solutions/06)
 - [Day 7: Lava Flows](./solutions/07)
 - [Day 8: Word Pass](./solutions/08)
+- [Day 11: Sprawling Warehouse](./solutions/11)
